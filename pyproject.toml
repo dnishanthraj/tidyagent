@@ -1,0 +1,46 @@
+[project]
+name = "tidyagent"
+version = "0.1.0"
+description = "An agent that turns a messy CSV into clean data plus a standalone, rerunnable pandas cleaning script."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Nishanth Raj" }]
+dependencies = [
+    "pandas>=2.2",
+    "pandera>=0.20",
+    "anthropic>=0.34",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.6", "pyright>=1.1"]
+
+[project.scripts]
+tidyagent = "tidyagent.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tidyagent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]  # typer's Argument()/Option() defaults are the documented idiom
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
