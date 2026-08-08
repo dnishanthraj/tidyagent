@@ -1,12 +1,13 @@
 """Runs a generated cleaning script in a subprocess: fresh temp dir, timeout, no network, memcap."""
 
-from dataclasses import dataclass
-from pathlib import Path
+import os
 import shutil
 import subprocess
 import tempfile
 import time
-import os
+from dataclasses import dataclass
+from pathlib import Path
+
 
 def _as_str(value: bytes | str | None) -> str:
     if value is None:
